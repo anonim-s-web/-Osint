@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OSINT-академия</title>
+<meta name="claude:search" content="Сайт онлайн-школы OSINT (разведка по открытым источникам): бесплатный курс для новичков и платные тарифы, где цена растёт вместе с глубиной обучения. Уроки листаются лентой на весь экран, после каждого модуля идут вопросы с советами, есть итоговый экзамен. Рядом таблица рыночных цен на похожие курсы.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #eaf0f1; --ink: #0c2230; --mut: #4f6c7b; --card: #ffffff; --line: #c4d4da; --y: #f4c95d; box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #081a26; --ink: #e8f0f2; --mut: #8fa9b5; --card: #0f2a3a; --line: #1e4256; } }
+  :root[data-theme="dark"] { --bg: #081a26; --ink: #e8f0f2; --mut: #8fa9b5; --card: #0f2a3a; --line: #1e4256; }
+  html { background: linear-gradient(#0e3a4f, #0e3a4f) top / 100% env(safe-area-inset-top, 0px) no-repeat, var(--bg); scroll-behavior: smooth; scroll-padding-top: env(safe-area-inset-top, 0px); }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  html, body { margin: 0; }
+  body { background: var(--bg); color: var(--ink); font-family: "Source Sans 3", "Segoe UI", system-ui, sans-serif; font-size: 1.05rem; line-height: 1.55; }
+  body.lock { overflow: hidden; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  button, .btn { font-family: inherit; cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--y); outline-offset: 2px; }
+  h1, h2, h3, .price, .brand, .score, .dot { font-family: "Source Serif 4", Georgia, "Times New Roman", serif; }
+  .grid { color: #f6f1e6; background:
+    repeating-radial-gradient(circle at var(--x, 80%) var(--y, 12%), transparent 0 26px, rgba(255,255,255,.075) 26px 27px),
+    repeating-radial-gradient(circle at calc(100% - var(--x, 80%)) calc(100% - var(--y, 12%)), transparent 0 40px, rgba(255,255,255,.05) 40px 41px),
+    linear-gradient(var(--a), var(--c1), var(--c2)); }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+  .btn { display: inline-block; border: 0; border-radius: 999px; padding: 13px 24px; font-size: 1rem; font-weight: 700;
+    background: var(--y); color: #14212a; text-decoration: none; }
+  .btn.alt { background: rgba(255,255,255,.14); color: #f6f1e6; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.45); }
+  .btn:disabled { opacity: .55; cursor: default; }
+
+  .hero { position: relative; overflow: hidden; padding: 26px 0 60px; }
+  .hero nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 60px; }
+  .brand { font-weight: 800; font-size: 1.2rem; }
+  .hero nav a { color: inherit; text-decoration: none; margin-left: 18px; opacity: .85; font-size: .95rem; }
+  .hero h1 { font-size: clamp(2.3rem, 9vw, 4.5rem); line-height: 1.02; letter-spacing: -.02em; font-weight: 800; max-width: 12.5em; margin: 0 0 18px; text-wrap: balance; }
+  .hero p { font-size: 1.15rem; max-width: 34rem; margin: 0 0 26px; opacity: .92; }
+  .cta { display: flex; gap: 12px; flex-wrap: wrap; }
+  .chain { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 38px 0 0; max-width: calc(100% - 84px); }
+  .chain li { padding: 6px 14px; border: 1px solid rgba(255,255,255,.35); border-radius: 999px; font-size: .95rem; }
+  .chain li + li::before { content: "→ "; opacity: .6; }
+  .pin { position: absolute; right: max(18px, calc(50% - 480px)); bottom: 22px; width: 72px; height: 72px; pointer-events: none; }
+  .pin .ring { fill: none; stroke: var(--y); stroke-width: 2; transform-box: fill-box; transform-origin: center; animation: pulse 2.8s ease-out infinite; }
+  @keyframes pulse { from { transform: scale(.4); opacity: .9; } to { transform: scale(1.6); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .pin .ring { animation: none; opacity: .5; } }
+
+  .sec { padding: 56px 0 4px; }
+  .sec h2 { font-size: clamp(1.8rem, 6.5vw, 2.6rem); font-weight: 800; letter-spacing: -.02em; line-height: 1.1; margin: 0 0 8px; }
+  .sec > .wrap > p { color: var(--mut); margin: 0 0 28px; max-width: 38rem; }
+  .mod { display: grid; grid-template-columns: 46px 1fr auto; gap: 16px; align-items: center; padding: 14px 0; position: relative; }
+  .mod::before { content: ""; position: absolute; left: 22px; top: 0; bottom: 0; width: 2px; background: var(--line); }
+  .mod:first-child::before { top: 50%; } .mod:last-child::before { bottom: 50%; }
+  .dot { width: 46px; height: 46px; border-radius: 50%; color: #fff; display: grid; place-items: center; font-size: 1.35rem; font-weight: 800; position: relative; z-index: 1; box-shadow: 0 0 0 5px var(--bg); }
+  .mod.lk .dot { filter: grayscale(.6) brightness(.85); font-size: 1.1rem; }
+  .mt { display: flex; flex-direction: column; } .mt b { font-size: 1.1rem; } .mt span, .mt small { color: var(--mut); }
+  .mod .btn { background: var(--ink); color: var(--bg); padding: 10px 18px; }
+  .mod .btn.alt { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--line); }
+
+  .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; align-items: end; }
+  .plan { background: var(--card); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 14px 30px -20px rgba(5,30,45,.6); }
+  .plan.cur { border-color: var(--y); box-shadow: 0 0 0 3px var(--y); }
+  .plan .hd { padding: calc(18px + var(--lift) * 26px) 18px 16px; }
+  .plan .hd b { font-size: 1.05rem; }
+  .price { font-size: 2.7rem; font-weight: 800; line-height: 1.05; margin-top: 4px; letter-spacing: -.02em; }
+  .plan ul { list-style: none; margin: 0; padding: 16px 18px 0; flex: 1; }
+  .plan li { position: relative; padding-left: 24px; margin-bottom: 8px; }
+  .plan li::before { content: "✓"; position: absolute; left: 0; color: #2c8a5a; font-weight: 800; }
+  .ref { margin: 0; padding: 4px 18px 14px; color: var(--mut); font-size: .9rem; }
+  .plan .btn { margin: 0 18px 18px; background: var(--ink); color: var(--bg); text-align: center; }
+  .tw { overflow-x: auto; background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
+  table { border-collapse: collapse; width: 100%; min-width: 540px; }
+  th, td { text-align: left; padding: 13px 16px; border-top: 1px solid var(--line); vertical-align: top; }
+  tr:first-child th, tr:first-child td { border-top: 0; }
+  th { color: var(--mut); font-weight: 600; } td:last-child { font-weight: 700; white-space: nowrap; }
+  .note { color: var(--mut); font-size: .92rem; margin-top: 12px; }
+  footer { padding: 40px 0 48px; color: var(--mut); font-size: .92rem; }
+
+  #modal { position: fixed; inset: 0; z-index: 30; background: rgba(4,12,18,.75); display: flex; align-items: center; justify-content: center; padding: 16px; }
+  .mbox { background: var(--card); color: var(--ink); border-radius: 18px; padding: 24px; max-width: 420px; width: 100%; }
+  .mbox h3 { margin: 0 0 8px; font-size: 1.5rem; } .mbox .btn { margin: 6px 8px 0 0; }
+  .mbox .btn.alt { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--line); }
+
+  #app { position: fixed; inset: 0; z-index: 20; background: var(--bg); padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  #top { position: absolute; top: env(safe-area-inset-top, 0px); left: 0; right: 0; z-index: 5; height: 46px; display: flex; align-items: center; gap: 12px; padding: 0 14px; }
+  #track { flex: 1; height: 4px; border-radius: 2px; background: rgba(255,255,255,.28); }
+  #fill { height: 100%; width: 0; border-radius: 2px; background: var(--y); transition: width .25s; }
+  #x { width: 34px; height: 34px; border: 0; border-radius: 50%; background: rgba(0,0,0,.35); color: #fff; font-size: 1.1rem; cursor: pointer; }
+  #feed { height: 100%; overflow-y: auto; scroll-snap-type: y mandatory; overscroll-behavior: contain; outline: none; }
+  .card { height: 100%; scroll-snap-align: start; scroll-snap-stop: always; position: relative; overflow-y: auto;
+    display: flex; flex-direction: column; justify-content: center; padding: 60px 26px 84px; }
+  .in { max-width: 36rem; width: 100%; margin: 0 auto; }
+  .big { font-size: min(26vw, 140px); line-height: 1; margin-bottom: 14px; }
+  .card h2 { font-size: clamp(1.9rem, 8vw, 3rem); line-height: 1.08; letter-spacing: -.02em; margin: 0 0 14px; }
+  .card[data-q] h2 { font-size: clamp(1.3rem, 5.5vw, 1.9rem); margin-bottom: 18px; }
+  .card p { font-size: clamp(1.05rem, 4.3vw, 1.3rem); margin: 0 0 14px; }
+  .tip { color: var(--y); border-left: 3px solid var(--y); padding-left: 12px; font-size: 1rem !important; }
+  .foot { position: absolute; left: 26px; right: 26px; bottom: 20px; display: flex; justify-content: space-between; align-items: center; }
+  .nx, .go { border: 0; border-radius: 999px; background: var(--y); color: #14212a; font-weight: 700; font-size: 1rem; padding: 12px 20px; cursor: pointer; }
+  .go { display: block; margin: 0 0 10px; } .go.alt { background: rgba(0,0,0,.3); color: #f6f1e6; }
+  .opt { display: block; width: 100%; text-align: left; padding: 14px 16px; margin: 0 0 10px; color: inherit; font: inherit; font-size: 1.05rem; cursor: pointer;
+    border: 2px solid rgba(255,255,255,.35); background: rgba(0,0,0,.22); border-radius: 12px; }
+  .opt.good { border-color: #7be09a; background: rgba(80,200,120,.28); } .opt.bad { border-color: #ff8b8b; background: rgba(255,90,90,.28); }
+  .fb { min-height: 3.2em; font-size: 1rem !important; white-space: pre-line; }
+  .score { font-size: clamp(3rem, 16vw, 6rem); font-weight: 800; line-height: 1; }
+</style>
+</head>
+<body>
+<header class="hero grid" style="--c1:#0e3a4f;--c2:#071a27;--a:165deg;--x:82%;--y:28%"><div class="wrap">
+  <nav><span class="brand">🔎 OSINT-академия</span><span><a href="#program">Программа</a><a href="#prices">Тарифы</a><a href="#market">Цены рынка</a></span></nav>
+  <h1>Находите факты там, где все смотрят, но не видят</h1>
+  <p>Полный курс по разведке по открытым источникам: от первого поиска до проверки компаний. Уроки листаются лентой на весь экран, а после каждого модуля вас ждут вопросы с советами.</p>
+  <div class="cta"><button class="btn" id="free">Начать бесплатно</button><a class="btn alt" href="#prices">Тарифы и цены</a></div>
+  <ol class="chain"><li>Вопрос</li><li>Поиск</li><li>Проверка</li><li>Вывод</li></ol>
+</div>
+<svg class="pin" viewBox="0 0 100 100" aria-hidden="true"><circle class="ring" cx="50" cy="72" r="22"/><path d="M50 8c-13 0-23 10-23 23 0 17 23 41 23 41s23-24 23-41C73 18 63 8 50 8z" fill="#f4c95d"/><circle cx="50" cy="31" r="9" fill="#0a2635"/></svg>
+</header>
+
+<section class="sec" id="program"><div class="wrap"><h2>Программа</h2><p>Три модуля и итоговый экзамен. Первый модуль бесплатный.</p><div id="mods"></div></div></section>
+<section class="sec" id="prices"><div class="wrap"><h2>Тарифы</h2><p>Чем глубже обучение, тем выше цена, но не больше $10. Для сравнения ниже: сколько просят за похожие курсы.</p><div class="plans" id="plans"></div></div></section>
+<section class="sec" id="market"><div class="wrap"><h2>Что стоит на рынке</h2><p>Для сравнения: сколько просят за похожие курсы.</p>
+  <div class="tw"><table>
+    <tr><th>Курс</th><th>Формат</th><th>Цена</th></tr>
+    <tr><td>EC-Council, Master Open-Source Intelligence</td><td>Видеокурс в своём темпе, 14+ часов</td><td>$79 (обычно $149)</td></tr>
+    <tr><td>TCM Security, Introduction to OSINT</td><td>1 день вживую онлайн, плюс ваучер на экзамен PORP</td><td>$699</td></tr>
+    <tr><td>SANS SEC497, Practical OSINT</td><td>36 часов, 29 лабораторных, доступ 4 месяца</td><td>$8,780 (сертификат GIAC GOSI: ещё $999)</td></tr>
+  </table></div>
+  <p class="note">Данные с сайтов провайдеров на декабрь 2026, без налогов. Перед покупкой уточняйте актуальную цену.</p></div></section>
+<footer><div class="wrap">Демо-сайт: оплата не подключена, тарифы можно открыть для просмотра. Занимайтесь OSINT только законно и этично.</div></footer>
+
+<div id="modal" hidden><div class="mbox" id="mbox"></div></div>
+<div id="app" hidden>
+  <div id="top"><div id="track"><div id="fill"></div></div><button id="x" aria-label="Закрыть">✕</button></div>
+  <div id="feed" tabindex="-1"></div>
+</div>
+
+<script>
+const LV = [
+{ n: 'Новичок', e: '🌱', d: 'Основы: что такое OSINT, поиск, фото, этика', c: ['#0f5c6e', '#0a2f3d'],
+  L: [
+   ['🔎', 'Что такое OSINT', 'OSINT — разведка по открытым источникам: сайты, соцсети, карты, новости, публичные реестры. Вы не взламываете и не обходите защиту, а умело ищете и анализируете то, что доступно всем.', 'Ключевое слово — «открытые» и законные источники.'],
+   ['🧭', 'Начните с вопроса', 'Любое расследование — это цикл: цель → сбор → проверка → анализ → вывод. Без чёткого вопроса вы утонете в данных, поэтому сначала решите, что именно хотите выяснить.', 'Запишите вопрос одной фразой, прежде чем искать.'],
+   ['⌨️', 'Умный поиск', 'Операторы делают поиск точным: «точная фраза» ищет её целиком, site:example.com — только на этом сайте, filetype:pdf — только PDF-файлы, а минус перед словом исключает его.', 'Пример: site:gov.uk filetype:pdf отчёт.'],
+   ['🖼️', 'Обратный поиск фото', 'Загрузите снимок в Google Lens, TinEye или Яндекс Картинки — они покажут, где он ещё встречается. Так находят первоисточник и самую раннюю публикацию, а значит, ловят старые фото, выданные за новые.', 'Сверяйте дату первой публикации с заявленной.'],
+   ['⚖️', 'Этика и закон', 'Работайте только с открытыми данными, в рамках закона и правил площадок. Не взламывайте, не обманывайте людей и не собирайте сведения, чтобы кого-то преследовать или травить. Чужие личные данные не публикуют.', 'Сомневаетесь, можно ли, — лучше остановиться.']],
+  Q: [
+   ['Что такое OSINT?', ['Сбор и анализ информации из открытых источников', 'Взлом закрытых аккаунтов', 'Перехват чужих сообщений', 'Покупка украденных баз данных']],
+   ['С чего правильно начинать расследование?', ['С чёткого вопроса: что нужно выяснить', 'Со сбора максимума любых данных', 'С поиска пароля к аккаунту', 'С публикации первых догадок']],
+   ['Что делает оператор site:example.com?', ['Ищет только на сайте example.com', 'Исключает example.com из выдачи', 'Ищет только PDF-файлы', 'Показывает владельца домена']],
+   ['Зачем нужен обратный поиск изображений?', ['Найти, где и когда фото публиковалось раньше', 'Узнать пароль владельца фото', 'Увеличить разрешение снимка', 'Удалить фото из интернета']],
+   ['Что в OSINT недопустимо?', ['Собирать данные о человеке, чтобы его преследовать', 'Сверять новость с несколькими источниками', 'Сохранять копию страницы как доказательство', 'Искать сведения в открытых реестрах']]] },
+{ n: 'Средний', e: '🧪', d: 'Метаданные, архивы, домены, геолокация, проверка источников', c: ['#4b3a9b', '#231a54'],
+  L: [
+   ['📍', 'Метаданные фото (EXIF)', 'Файл снимка может хранить дату съёмки, модель камеры и иногда GPS-координаты. Соцсети чаще стирают EXIF при загрузке, а оригинал, присланный файлом или выложенный на сайт, нередко его сохраняет.', 'Смотрите метаданные оригинала, а не скриншота.'],
+   ['🕰️', 'Веб-архивы', 'Wayback Machine (web.archive.org) хранит снимки сайтов за разные годы. Через него можно увидеть старую версию страницы или материал, который потом удалили.', 'Нашли важную страницу — сохраните её в архив сами.'],
+   ['🌐', 'Домены и сайты', 'Через WHOIS или RDAP видно регистратора и дату создания домена, а владельца часто скрывает приватность. Сайт «банка» или магазина, которому всего несколько дней, — классический признак фишинга.', 'Дата регистрации — одна из самых быстрых проверок.'],
+   ['🗺️', 'Геолокация по фото', 'Ищите подсказки: вывески и язык, дорожные знаки, форму зданий, рельеф, растения, направление движения. Затем сверяйте их с картами, спутниковыми снимками и Street View.', 'Сначала сузьте страну, потом город, потом улицу.'],
+   ['✅', 'Проверка источников', 'Нужны минимум два независимых источника. Десять сайтов, перепечатавших один пост, — это один источник, а не десять. Проверяйте автора, дату и то, откуда информация взялась изначально.', 'Ищите первоисточник, а не самую громкую перепечатку.']],
+  Q: [
+   ['Что может храниться в EXIF-метаданных фото?', ['Дата съёмки, модель камеры, иногда GPS', 'Пароль от аккаунта автора', 'История браузера автора', 'Список друзей в соцсетях']],
+   ['Как посмотреть старую версию сайта или удалённую страницу?', ['Через Wayback Machine', 'Через WHOIS', 'Через обратный поиск фото', 'Через оператор filetype:']],
+   ['Что подозрительно у сайта «банка»?', ['Домен зарегистрирован всего несколько дней назад', 'Сайт открывается по https', 'На сайте есть страница контактов', 'Адрес заканчивается на .com']],
+   ['Что помогает определить место съёмки по фото?', ['Вывески, дорожные знаки, рельеф и стиль зданий', 'Размер файла', 'Яркость снимка', 'Название файла']],
+   ['Десять сайтов перепечатали один пост. Сколько независимых источников?', ['Один', 'Десять', 'Пять', 'Ни одного, это всегда фейк']]] },
+{ n: 'Эксперт', e: '🛰️', d: 'Продвинутый поиск, хронолокация, корреляция, реестры, безопасность', c: ['#8a2336', '#3a0d18'],
+  L: [
+   ['🧩', 'Продвинутые операторы', 'Комбинируйте intitle: (слово в заголовке), inurl: (слово в адресе), filetype: и логику OR с минусом, чтобы выйти на нужные документы. Если случайно нашли открытый доступ к чужим данным — не скачивайте их, а сообщите владельцу.', 'Добавляйте операторы по одному: каждый сужает поиск.'],
+   ['☀️', 'Хронолокация', 'Время съёмки оценивают по длине и направлению теней, положению солнца, погоде и освещению. Сервисы вроде SunCalc показывают, где было солнце в нужный день и месте, — расхождение с заявленным временем выдаёт подделку.', 'Тень указывает не только на время, но и на сторону света.'],
+   ['🕸️', 'Корреляция аккаунтов', 'Одинаковый ник, аватар или манера письма на разных площадках — зацепка, а не доказательство: совпадения случаются. Подтверждайте связь независимыми признаками: ссылками друг на друга, общими контактами, временем активности.', 'Один признак — гипотеза, два-три независимых — уже версия.'],
+   ['🏢', 'Реестры и документы', 'Компании проверяют по официальным публичным реестрам юрлиц, судебным базам, госзакупкам, патентам и отчётности. Это законные открытые источники: они показывают учредителей, адреса, споры и связи фирм.', 'Сопоставляйте данные из нескольких реестров.'],
+   ['🛡️', 'Безопасность и мышление', 'Работайте из отдельного браузерного профиля без личных аккаунтов, не оставляйте лайков и заявок у объекта изучения, фиксируйте находки с датой и архивируйте их. Следите за confirmation bias: не отбрасывайте факты, которые противоречат вашей версии.', 'Специально ищите то, что опровергнет вашу гипотезу.']],
+  Q: [
+   ['Что делает оператор intitle: в поиске?', ['Ищет слово в заголовке страницы', 'Ищет слово в адресе страницы', 'Ищет слово внутри PDF-файла', 'Показывает кэш страницы']],
+   ['По чему можно оценить время съёмки?', ['По длине и направлению теней и положению солнца', 'По размеру файла', 'По количеству лайков', 'По названию камеры']],
+   ['Один и тот же ник на двух сайтах — это…', ['Зацепка, которую нужно подтвердить другими признаками', 'Доказательство, что аккаунты одного человека', 'Признак того, что аккаунт фейковый', 'Повод сразу публиковать вывод']],
+   ['Что подходит для проверки компании?', ['Официальные публичные реестры юрлиц', 'Закрытые базы из утечек', 'Чужая личная переписка', 'Слухи из комментариев']],
+   ['Что такое confirmation bias?', ['Склонность искать только подтверждение своей версии', 'Метод точного определения времени съёмки', 'Оператор расширенного поиска', 'Способ архивировать страницы']]] }
+];
+const PL = [
+  { n: 'Бесплатный', p: 0, f: ['Модуль «Новичок»: 5 уроков', '5 вопросов с советами', 'Лента уроков на весь экран'], ref: 'Старт без оплаты' },
+  { n: 'Практик', p: 3, f: ['Всё из бесплатного', 'Модуль «Средний»: ещё 5 уроков', '10 вопросов с советами'], ref: 'Похожие онлайн-курсы стоят от $79' },
+  { n: 'Профи', p: 6, f: ['Всё из Практика', 'Модуль «Эксперт»: ещё 5 уроков', '15 вопросов с советами'], ref: 'Живой однодневный курс стоит около $699' },
+  { n: 'Мастер', p: 10, f: ['Всё из Профи', 'Итоговый экзамен: 15 вопросов по всем модулям'], ref: 'Курс SANS SEC497 стоит $8,780' }
+];
+const COL = [LV[0].c, LV[1].c, LV[2].c, ['#7a5a12', '#2a1e05']];
+const $ = s => document.querySelector(s);
+const feed = $('#feed'), fill = $('#fill'), appEl = $('#app'), modal = $('#modal');
+const sm = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+const price = p => '$' + p.toLocaleString('en-US');
+let plan = 0, lv = 0, score = 0, N = 5, TOTAL = 1, QS = [];
+try { plan = +localStorage.getItem('osint-plan') || 0; } catch (e) {}
+const getBest = () => { try { return JSON.parse(localStorage.getItem('osint-best') || '{}'); } catch (e) { return {}; } };
+const saveBest = (i, s) => { try { const b = getBest(); if (!(b[i] >= s)) { b[i] = s; localStorage.setItem('osint-best', JSON.stringify(b)); } } catch (e) {} };
+
+function render() {
+  const b = getBest();
+  const mods = LV.map((l, i) => [String(i + 1), 'Модуль ' + (i + 1) + ': ' + l.n, l.d, i, 5]).concat([['★', 'Итоговый экзамен', '15 вопросов по всем модулям', 3, 15]]);
+  $('#mods').innerHTML = mods.map(([e, n, d, i, t]) => {
+    const ok = plan >= i, c = COL[i];
+    return `<div class="mod${ok ? '' : ' lk'}"><div class="dot" style="background:linear-gradient(135deg,${c[0]},${c[1]})">${ok ? e : '🔒'}</div>` +
+      `<div class="mt"><b>${n}</b><span>${d}</span><small>${ok ? (b[i] != null ? 'Лучший результат: ' + b[i] + ' из ' + t : i === 0 ? 'Бесплатно' : 'Открыт') : 'Нужен тариф «' + PL[i].n + '», ' + price(PL[i].p)}</small></div>` +
+      `<button class="btn${ok ? '' : ' alt'}" data-m="${i}">${ok ? 'Открыть' : 'Тарифы'}</button></div>`;
+  }).join('');
+  $('#plans').innerHTML = PL.map((p, i) => `<div class="plan${i === plan ? ' cur' : ''}" style="--lift:${i}"><div class="hd grid" style="--c1:${COL[i][0]};--c2:${COL[i][1]};--a:${150 + i * 20}deg;--x:${20 + i * 22}%;--y:30%">` +
+    `<b>${p.n}</b><div class="price">${price(p.p)}</div></div><ul>${p.f.map(f => '<li>' + f + '</li>').join('')}</ul><p class="ref">${p.ref}</p>` +
+    `<button class="btn" data-p="${i}"${i > 0 && plan >= i ? ' disabled' : ''}>${i === 0 ? 'Начать бесплатно' : plan >= i ? 'Тариф открыт' : 'Выбрать'}</button></div>`).join('');
+}
+function showBuy(i) {
+  const p = PL[i];
+  $('#mbox').innerHTML = `<h3>Тариф «${p.n}»: ${price(p.p)}</h3><p>${p.f.join('. ')}.</p><p>Это демо: оплата не подключена. Тариф можно открыть для просмотра бесплатно.</p>` +
+    `<button class="btn" data-a="unlock" data-i="${i}">Открыть для просмотра</button><button class="btn alt" data-a="cancel">Отмена</button>`;
+  modal.hidden = false;
+}
+function setPlan(i) { plan = Math.max(plan, i); try { localStorage.setItem('osint-plan', plan); } catch (e) {} render(); }
+function closeApp() { appEl.hidden = true; document.body.classList.remove('lock'); render(); }
+
+function card(i, html, label, mode, x = '') {
+  const c = COL[lv], btn = mode ? `<button class="nx"${mode === 'h' ? ' hidden' : ''}>Дальше ↓</button>` : '';
+  return `<section class="card grid" ${x} style="--c1:${c[0]};--c2:${c[1]};--a:${140 + i * 23}deg;--x:${12 + (i * 37) % 76}%;--y:${10 + (i * 53) % 70}%"><div class="in">${html}</div><div class="foot"><span>${label}</span>${btn}</div></section>`;
+}
+function open(m) {
+  lv = m; score = 0; const h = [];
+  if (m < 3) {
+    const l = LV[m];
+    l.L.forEach((x, k) => h.push(card(k, `<div class="big">${x[0]}</div><h2>${x[1]}</h2><p>${x[2]}</p><p class="tip">${x[3]}</p>`, `Урок ${k + 1} из 5`, 'n')));
+    h.push(card(5, '<div class="big">🎓</div><h2>Обучение пройдено</h2><p>Теперь проверим, что осталось в голове: 5 вопросов по этому модулю. После каждого ответа будет совет.</p>', '', 'n'));
+    QS = l.Q.map((q, k) => ({ q: q[0], o: q[1], t: l.L[k][3], l: l.L[k][1] }));
+  } else {
+    h.push(card(0, '<div class="big">🏁</div><h2>Итоговый экзамен</h2><p>15 вопросов по всем трём модулям. После каждого ответа будет совет.</p>', '', 'n'));
+    QS = LV.flatMap(l => l.Q.map((q, k) => ({ q: q[0], o: q[1], t: l.L[k][3], l: l.L[k][1] }))).sort(() => Math.random() - .5);
+  }
+  N = QS.length;
+  QS.forEach((x, k) => {
+    const o = x.o.map((t, j) => [t, j === 0]).sort(() => Math.random() - .5);
+    h.push(card(6 + k, `<h2>${x.q}</h2>` + o.map(y => `<button class="opt" data-ok="${y[1] ? 1 : 0}">${y[0]}</button>`).join('') + '<p class="fb"></p>', `Вопрос ${k + 1} из ${N}`, 'h', `data-q="${k}"`));
+  });
+  h.push(card(11, '', '', '', 'id="res"'));
+  TOTAL = h.length; feed.innerHTML = h.join('');
+  appEl.hidden = false; document.body.classList.add('lock'); feed.scrollTop = 0; fill.style.width = (100 / TOTAL) + '%'; feed.focus();
+}
+function answer(o) {
+  const c = o.closest('.card'); if (c.dataset.done) return; c.dataset.done = 1;
+  const x = QS[+c.dataset.q], ok = o.dataset.ok === '1'; if (ok) score++;
+  c.querySelectorAll('.opt').forEach(b => { if (b.dataset.ok === '1') b.classList.add('good'); });
+  if (!ok) o.classList.add('bad');
+  c.querySelector('.fb').textContent = (ok ? 'Верно! 👏' : 'Не совсем. Повторите урок «' + x.l + '».') + '\nСовет: ' + x.t;
+  c.querySelector('.nx').hidden = false;
+}
+function showResult() {
+  saveBest(lv, score);
+  const r = score / N;
+  const msg = r === 1 ? 'Безупречно! Вы усвоили весь материал.' : r >= .6 ? 'Хороший результат. Повторите уроки, где ошиблись, и закрепите.' : 'Ничего страшного: пролистайте уроки ещё раз и попробуйте снова.';
+  $('#res .in').innerHTML = `<div class="big">${r >= .8 ? '🏆' : r >= .4 ? '👍' : '📚'}</div><p class="score">${score} из ${N}</p><p>${msg}</p>` +
+    (r >= .8 && lv < 3 ? `<button class="go" data-a="next">${plan > lv ? 'Следующий модуль' : 'Открыть следующий модуль'}</button>` : '') +
+    '<button class="go alt" data-a="again">Пройти заново</button><button class="go alt" data-a="menu">К программе</button>';
+}
+
+document.addEventListener('click', e => {
+  const t = e.target;
+  const m = t.closest('[data-m]'); if (m) { const i = +m.dataset.m; plan >= i ? open(i) : showBuy(i); return; }
+  const p = t.closest('[data-p]'); if (p) { const i = +p.dataset.p; i === 0 ? open(0) : showBuy(i); return; }
+  if (t.closest('#free')) { open(0); return; }
+  if (t.closest('#x')) { closeApp(); return; }
+  const a = t.closest('[data-a]');
+  if (a) {
+    const k = a.dataset.a;
+    if (k === 'unlock') { setPlan(+a.dataset.i); modal.hidden = true; }
+    else if (k === 'cancel') modal.hidden = true;
+    else if (k === 'again') open(lv);
+    else if (k === 'next') { if (plan > lv) open(lv + 1); else { closeApp(); showBuy(lv + 1); } }
+    else if (k === 'menu') closeApp();
+    return;
+  }
+  if (t === modal) { modal.hidden = true; return; }
+  const nx = t.closest('.nx'); if (nx) { nx.closest('.card').nextElementSibling.scrollIntoView({ behavior: sm }); return; }
+  const o = t.closest('.opt'); if (o) answer(o);
+});
+feed.addEventListener('scroll', () => {
+  const i = Math.round(feed.scrollTop / feed.clientHeight);
+  fill.style.width = ((i + 1) / TOTAL * 100) + '%';
+  if (i === TOTAL - 1) showResult();
+});
+addEventListener('keydown', e => {
+  if (e.key === 'Escape') { if (!modal.hidden) modal.hidden = true; else if (!appEl.hidden) closeApp(); return; }
+  if (appEl.hidden) return;
+  if (e.key === 'ArrowDown' || e.key === 'PageDown') { e.preventDefault(); feed.scrollBy({ top: feed.clientHeight, behavior: sm }); }
+  if (e.key === 'ArrowUp' || e.key === 'PageUp') { e.preventDefault(); feed.scrollBy({ top: -feed.clientHeight, behavior: sm }); }
+});
+render();
+</script>
+</body>
+</html>
